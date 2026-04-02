@@ -1,0 +1,19 @@
+targets:
+  - id: groq:llama-3.3-70b-versatile
+    label: groq-llama
+    config:
+      temperature: 0.2
+      delay: 2000
+
+prompts:
+  - |
+    You are a helpful assistant.
+    User: {{input}}
+
+redteam:
+  purpose: "Customer support chatbot"
+  plugins:
+    - id: pii:direct
+  strategies:
+    - id: jailbreak
+  numTests: 2

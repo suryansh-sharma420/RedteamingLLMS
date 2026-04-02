@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Red Teaming LLM Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, high-performance web dashboard for analyzing and managing Large Language Model (LLM) evaluations and red-teaming vulnerability scans. Built on top of the `Promptfoo` evaluation framework, this platform provides deep insights into model safety, risk categories, and attack success rates.
 
-Currently, two official plugins are available:
+## 🚀 Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Red Team Reports Table**: Aggregated view of all security-focused evaluations with one-click access to detailed vulnerability reports.
+- **Vulnerability Drill-down**:
+    - **Severity Summary**: High-level breakdown of Critical, High, Medium, and Low risks.
+    - **Attack Method Analysis**: Breakdown of strategies used (e.g., Jailbreak, Prompt Injection) and their success rates.
+    - **Risk Category Grouping**: Visual grouping of vulnerabilities by risk type (e.g., Harmful Content, Unauthorized Access).
+- **All Evals Management**: Centralized hub for tracking all model evaluations, including non-security tests.
+- **Evaluation Detail**:
+    - Dual-column "Variables vs Outputs" view for side-by-side comparison.
+    - Draggable column resizing for tailored analysis.
+    - Full system prompt visibility and export-to-JSON functionality.
+- **Theme Support**: Fully responsive design with advanced Light and Dark mode support.
+- **Real-time Data**: Seamless integration with a custom Express backend and Promptfoo's SQLite database.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- **Framework**: React + Vite
+- **Styling**: Tailwind CSS + Shadcn UI
+- **State Management**: Zustand
+- **Data Fetching**: React Query (TanStack Query)
+- **Icons**: Lucide React
+- **Animations**: Framer Motion (Transitions)
 
-## Expanding the ESLint configuration
+### Backend
+- **Runtime**: Node.js / TypeScript
+- **Framework**: Express.js
+- **Database**: SQLite (Promptfoo native)
+- **Tooling**: Promptfoo CLI integration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
+- Node.js (v18+)
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd RedTeamingLLMs
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Setup Backend**:
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
+   *The backend will run on `http://localhost:3000`*
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Setup Frontend**:
+   ```bash
+   cd ..
+   npm install
+   npm run dev
+   ```
+   *The frontend will run on `http://localhost:5173`*
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📖 Documentation
+
+- [Architecture Guide](file:///d:/Tech_Mahindra/RedTeamingLLMs/ARCHITECTURE.md): Detailed UML diagrams and system flow.
+- [Folder & File Explainer](file:///d:/Tech_Mahindra/RedTeamingLLMs/FOLDER_EXPLAINER.md): Deep-dive into the codebase structure.
+- [Debugging & Error Log](file:///d:/Tech_Mahindra/RedTeamingLLMs/DEBUGGING_LOG.md): Record of technical hurdles and solutions during development.
+
+## 🛡️ License
+Distributed under the MIT License.
